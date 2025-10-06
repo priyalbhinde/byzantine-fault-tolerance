@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byzantine Generals Problem - Interactive dApp</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button id="themeToggle" class="btn btn--outline btn--sm">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-content">
+                <h1 class="nav-title">
+                    <i class="fas fa-shield-alt"></i>
+                    Byzantine Generals dApp
+                </h1>
+                <div class="nav-links">
+                    <button class="nav-link active" data-section="home">Home</button>
+                    <button class="nav-link" data-section="simulation">Simulation</button>
+                    <button class="nav-link" data-section="examples">Examples</button>
+                    <button class="nav-link" data-section="blockchain">Blockchain</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>The Byzantine Generals Problem</h1>
+                        <p class="hero-description">
+                            A fundamental problem in distributed computing where generals must agree on a coordinated 
+                            attack or retreat decision, despite the possibility of traitors among them.
+                        </p>
+                        <button class="btn btn--primary btn--lg" id="startSimulation">
+                            Start Interactive Simulation
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="fort">
+                            <i class="fas fa-chess-rook"></i>
+                        </div>
+                        <div class="generals-preview">
+                            <div class="general loyal"><i class="fas fa-user-shield"></i></div>
+                            <div class="general loyal"><i class="fas fa-user-shield"></i></div>
+                            <div class="general traitor"><i class="fas fa-user-ninja"></i></div>
+                            <div class="general loyal"><i class="fas fa-user-shield"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="problem-explanation">
+                    <div class="explanation-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3><i class="fas fa-bullseye"></i> The Challenge</h3>
+                                <p>Multiple generals must coordinate an attack on a fort, but some may be traitors attempting to sabotage the mission.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3><i class="fas fa-comments"></i> Communication</h3>
+                                <p>Generals can only communicate through messages, and traitors can send false information.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3><i class="fas fa-balance-scale"></i> Consensus</h3>
+                                <p>All loyal generals must reach the same decision (attack or retreat) for success.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3><i class="fas fa-calculator"></i> The 3m+1 Rule</h3>
+                                <p>For m traitors, you need at least 3m+1 total generals to guarantee consensus.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Simulation Section -->
+            <section id="simulation" class="section">
+                <div class="simulation-header">
+                    <h2>Interactive OM(m) Algorithm Simulation</h2>
+                    <div class="simulation-controls">
+                        <div class="control-group">
+                            <label class="form-label">Number of Generals</label>
+                            <select id="generalCount" class="form-control">
+                                <option value="3">3</option>
+                                <option value="4" selected>4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="form-label">Number of Traitors</label>
+                            <select id="traitorCount" class="form-control">
+                                <option value="1" selected>1</option>
+                                <option value="2">2</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="form-label">Initial Command</label>
+                            <select id="initialCommand" class="form-control">
+                                <option value="ATTACK" selected>ATTACK</option>
+                                <option value="RETREAT">RETREAT</option>
+                            </select>
+                        </div>
+                        <button id="runSimulation" class="btn btn--primary">
+                            <i class="fas fa-play"></i>
+                            Run Simulation
+                        </button>
+                        <button id="resetSimulation" class="btn btn--outline">
+                            <i class="fas fa-redo"></i>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="simulation-status">
+                    <div class="status-card">
+                        <div class="status-indicator" id="conditionStatus">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Check 3m+1 Condition</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="battlefield">
+                    <div class="fort-center">
+                        <i class="fas fa-chess-rook"></i>
+                        <span>Fort</span>
+                    </div>
+                    <div id="generalsContainer" class="generals-container"></div>
+                    <div id="messagesContainer" class="messages-container"></div>
+                </div>
+
+                <div class="algorithm-steps">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Algorithm Execution Steps</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="algorithmLog" class="algorithm-log"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-panel">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Simulation Results</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="resultsContent" class="results-content">
+                                <p>Run a simulation to see results...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Examples Section -->
+            <section id="examples" class="section">
+                <h2>Pre-configured Examples</h2>
+                <div class="examples-grid">
+                    <div class="card example-card" data-example="4generals_1traitor_condition1">
+                        <div class="card__body">
+                            <h3>4 Generals, 1 Traitor</h3>
+                            <p class="example-description">General as Traitor Scenario</p>
+                            <div class="example-stats">
+                                <span class="status status--success">3m+1 ✓</span>
+                                <span class="example-outcome">Consensus: Possible</span>
+                            </div>
+                            <button class="btn btn--outline btn--full-width">
+                                <i class="fas fa-play"></i>
+                                Run Example
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card example-card" data-example="4generals_1traitor_condition2">
+                        <div class="card__body">
+                            <h3>4 Generals, 1 Traitor</h3>
+                            <p class="example-description">Commander as Traitor Scenario</p>
+                            <div class="example-stats">
+                                <span class="status status--success">3m+1 ✓</span>
+                                <span class="example-outcome">Consensus: Possible</span>
+                            </div>
+                            <button class="btn btn--outline btn--full-width">
+                                <i class="fas fa-play"></i>
+                                Run Example
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card example-card" data-example="3generals_1traitor">
+                        <div class="card__body">
+                            <h3>3 Generals, 1 Traitor</h3>
+                            <p class="example-description">Condition Not Satisfied</p>
+                            <div class="example-stats">
+                                <span class="status status--error">3m+1 ✗</span>
+                                <span class="example-outcome">Consensus: Impossible</span>
+                            </div>
+                            <button class="btn btn--outline btn--full-width">
+                                <i class="fas fa-play"></i>
+                                Run Example
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blockchain Section -->
+            <section id="blockchain" class="section">
+                <h2>Blockchain Integration</h2>
+                <div class="blockchain-container">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>
+                                <i class="fas fa-wallet"></i>
+                                Mock Wallet Connection
+                            </h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="walletStatus" class="wallet-status">
+                                <button id="connectWallet" class="btn btn--primary">
+                                    <i class="fas fa-link"></i>
+                                    Connect Wallet
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>
+                                <i class="fas fa-cubes"></i>
+                                Transaction Log
+                            </h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="transactionLog" class="transaction-log">
+                                <p class="text-secondary">No transactions yet. Run a simulation to see blockchain activity.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>
+                                <i class="fas fa-chart-line"></i>
+                                Consensus Metrics
+                            </h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="consensusMetrics" class="metrics-grid">
+                                <div class="metric">
+                                    <span class="metric-value">0</span>
+                                    <span class="metric-label">Total Simulations</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">0%</span>
+                                    <span class="metric-label">Success Rate</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">0</span>
+                                    <span class="metric-label">Avg Messages</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Running Byzantine Algorithm...</p>
+        </div>
+    </div>
+
+    <!-- Modal for Detailed Results -->
+    <div id="resultsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detailed Simulation Results</h3>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
